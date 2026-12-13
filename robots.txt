@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /studio/
 Disallow: /admin.html
 Disallow: /knowledge.html
 Disallow: /search-index.json

@@ -16,6 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="/studio/page.mjs"></script>
   </head>
   <body>
     <header class="site-header" aria-label="ניווט ראשי">
@@ -308,7 +309,7 @@
       </a>
     </div>
     <script>
-      (async () => {
+      window.nbPageContentReady = (async () => {
       const getContentValue = (source, path) => {
         return path.split(".").reduce((value, key) => {
           if (value === undefined || value === null) return undefined;

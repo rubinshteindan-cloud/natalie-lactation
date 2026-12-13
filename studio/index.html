@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <title>סטודיו עריכת האתר | נטלי בארטפלד</title>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/studio/studio.css">
+  <script type="module" src="/studio/editor.mjs"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><img src="/workshop/assets/nb-logo.webp" alt=""><h1>סטודיו עריכה</h1></div>
+    <label class="page-choice">עמוד <select id="page"><option value="home">דף הבית</option><option value="workshop">סדנת ההכנה להנקה</option></select></label>
+    <div class="tools" aria-label="פעולות עריכה">
+      <button id="undo" data-icon="Undo2" title="ביטול פעולה" disabled></button>
+      <button id="redo" data-icon="Redo2" title="ביצוע חוזר" disabled></button>
+    </div>
+    <div class="tools" aria-label="רוחב תצוגה">
+      <button id="desktop" data-icon="Monitor" title="תצוגת מחשב" aria-pressed="true"></button>
+      <button id="mobile" data-icon="Smartphone" title="תצוגת טלפון" aria-pressed="false"></button>
+    </div>
+    <div class="actions">
+      <button id="panel-toggle" data-icon="Layers" title="חלונית העריכה" aria-expanded="true"></button>
+      <button id="preview" data-icon="Eye" title="תצוגה מקדימה" aria-pressed="false"></button>
+      <button id="publish" class="primary" data-icon="Upload" disabled>פרסום</button>
+    </div>
+  </header>
+  <main>
+    <aside id="panel" class="panel" aria-label="עריכת עמוד">
+      <header class="panel-title"><h2>מבנה העמוד</h2><button data-icon="PanelRightClose" id="close-panel" title="סגירת החלונית"></button></header>
+      <label class="control">קבוצת תיבות<select id="group"></select></label>
+      <ol id="layers"></ol>
+      <div class="row">
+        <button id="up" data-icon="ArrowUp" title="הזזה למקום הקודם"></button>
+        <button id="down" data-icon="ArrowDown" title="הזזה למקום הבא"></button>
+      </div>
+      <section id="box-controls" hidden>
+        <h2>מיקום התיבה</h2>
+        <label class="control">רוחב <output id="width-value"></output><input id="width" type="range" min="40" max="100" step="1"></label>
+        <label class="control">רווח מעל התיבה <output id="gap-value"></output><input id="gap" type="range" min="0" max="100" step="1"></label>
+        <label class="control">יישור<select id="box-align"><option value="">לפי העיצוב</option><option value="start">ימין</option><option value="center">מרכז</option><option value="end">שמאל</option></select></label>
+        <div class="coordinates"><label class="control">הזזה אופקית<input id="pos-x" type="number" min="-240" max="240" step="1"></label><label class="control">הזזה אנכית<input id="pos-y" type="number" min="-240" max="240" step="1"></label></div>
+        <button id="box-reset" class="secondary" data-icon="RotateCcw">איפוס מיקום וגודל</button>
+      </section>
+      <section id="field-controls" hidden>
+        <h2 id="field-title">טקסט נבחר</h2>
+        <label class="control" id="text-wrap">תוכן<textarea id="text" rows="3" maxlength="8000"></textarea></label>
+        <label class="control" id="date-wrap" hidden>תאריך הסדנה<input id="event-date" type="date"></label>
+        <div id="image-wrap" hidden>
+          <label class="upload secondary"><span data-icon="ImagePlus"></span>החלפת תמונה<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label class="control">תיאור התמונה<input id="alt" maxlength="250"></label>
+        </div>
+        <div id="type-style" class="row">
+          <button id="bold" data-icon="Bold" title="הדגשה" aria-pressed="false"></button>
+          <label class="swatch" title="צבע הטקסט"><input id="color" type="color" aria-label="צבע הטקסט"></label>
+          <select id="text-align" aria-label="יישור הטקסט"><option value="">יישור מקורי</option><option value="start">ימין</option><option value="center">מרכז</option><option value="end">שמאל</option></select>
+        </div>
+        <button id="field-reset" class="secondary" data-icon="RotateCcw">שחזור הפריט המקורי</button>
+      </section>
+      <div class="bottom"><button id="discard" class="secondary" data-icon="RotateCcw" disabled>ביטול שינויי הטיוטה</button></div>
+    </aside>
+    <section class="canvas" aria-label="משטח עריכה">
+      <div class="frame-wrap"><iframe id="canvas" title="תצוגת העמוד לעריכה"></iframe></div>
+    </section>
+  </main>
+  <footer><span id="status" role="status" aria-live="polite">טוען את העמוד…</span><a id="live" target="_blank" rel="noopener" href="/">פתיחת האתר <span data-icon="ExternalLink"></span></a></footer>
+  <dialog id="publish-dialog">
+    <form id="publish-form">
+      <div class="dialog-title"><h2>פרסום השינויים</h2><button type="button" id="cancel" data-icon="X" title="סגירה"></button></div>
+      <p id="publish-info"></p>
+      <div id="web-auth">
+        <label class="control">מפתח פרסום של GitHub<input id="token" type="password" autocomplete="off" spellcheck="false" dir="ltr"></label>
+        <a target="_blank" rel="noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Natalie+Visual+Editor&amp;description=Publish+site+edits&amp;contents=write">יצירת מפתח בגיטהאב</a>
+        <p>יש לבחור רק את המאגר natalie-lactation עם הרשאת Contents: Read and write. המפתח נשאר בזיכרון הלשונית בלבד.</p>
+      </div>
+      <p id="publish-error" role="alert"></p>
+      <button id="confirm" class="primary" data-icon="Upload" type="submit">פרסום העמוד</button>
+    </form>
+  </dialog>
+</body>
+</html>
