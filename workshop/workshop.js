@@ -4,7 +4,7 @@ window.workshop = {
   time: "10:00",
   duration: "שעה וחצי עד שעתיים",
   location: "אונליין ב־Zoom",
-  price: "60 ש״ח",
+  price: "50 ש״ח",
 
   name: "נטלי בארטפלד",
   credential: "מדריכת הנקה מוסמכת",
