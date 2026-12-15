@@ -37,7 +37,7 @@ function safePath(path){
   if(path==="/")return "index.html";
   if(path==="/workshop/"||path==="/studio/")return path.slice(1)+"index.html";
   const s=path.slice(1);
-  return /^(?:index\.html|content\.json|styles\.css|favicon\.svg|(?:n3|nb-hero|logo)\.png|workshop\/(?:index\.html|workshop\.js|assets\/(?:style\.css|site\.js|[a-z-]+\.(?:webp|jpg)))|studio\/(?:index\.html|studio\.css|(?:core|page|editor)\.mjs|icons\.svg|pages\/(?:home|workshop)\.json))$/.test(s)?s:null;
+  return /^(?:index\.html|content\.json|(?:styles|home)\.css|favicon\.svg|(?:n3|nb-hero|logo)\.png|workshop\/(?:index\.html|workshop\.js|assets\/(?:style\.css|site\.js|[a-z-]+\.(?:webp|jpg)))|studio\/(?:index\.html|studio\.css|(?:core|page|editor)\.mjs|icons\.svg|pages\/(?:home|workshop)\.json))$/.test(s)?s:null;
 }
 function fail(code,msg){const e=Error(msg);e.code=code;throw e;}
 async function publish(payload) {

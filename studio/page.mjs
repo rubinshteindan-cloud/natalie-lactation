@@ -52,22 +52,26 @@ if (page === "home") {
   all("[data-content]").forEach(el => field(el.dataset.content,el));
   for (const [k,s] of Object.entries({
     brand:".brand strong,.brand small",menu:".nav-links a",factsHeading:".fact-heading > span",
-    calcTitle:".feeding-calculator-head span",calcLabel:".feeding-calculator > label",
+    calcTitle:".feeding-calculator-head span",calcLabel:".feeding-calculator label",
     calcHeader:".feeding-result > div > span",calcNote:".feeding-calculator > small",
     aboutCopy:"#about > div > h2,#about > div > p",meeting:".note h3,.note li",
-    contactCopy:"#contact h2,#contact p",footer:"footer > span"
+    contactCopy:"#contact h2,#contact p",footer:"footer > span",
+    byline:".home-byline",portraitCaption:".portrait-frame figcaption",workshopLink:".site-footer a[href='/workshop/']"
   })) fieldList(k,s);
   mixed("cta",".hero-actions a,.contact-actions a");
   field("portrait",$(".portrait-frame img"),"image"); field("logo",$(".brand img"),"image");
   group("sections","חלקי הדף","main",[
-    ["hero","פתיח ותמונה",".hero"],["intro","הקדמה",".intro"],["support","איך אפשר לעזור",".support"],
+    ["hero","פתיח ותמונה",".hero"],["guides","עובדות ומחשבון",".guides"],["intro","הקדמה",".intro"],["support","איך אפשר לעזור",".support"],
     ["about","קצת עליי","#about"],["testimonials","המלצות",".testimonials"],["contact","יצירת קשר","#contact"]
   ]);
   group("heroBoxes","תיבות בפתיח",".hero",[
-    ["heroCopy","טקסט ועובדות",".hero-copy"],["heroPortrait","תמונת נטלי",".hero-visual"],["calculator","מחשבון הנקה",".feeding-calculator"]
-  ],["copy","visual","calculator"]);
+    ["heroCopy","טקסט הפתיח",".hero-copy"],["heroPortrait","תמונת נטלי",".hero-visual"]
+  ]);
+  group("guideBoxes","עובדות ומחשבון",".guides-inner",[
+    ["factBox","עובדות מתחלפות",".rotating-fact"],["calculator","מחשבון הנקה",".feeding-calculator"]
+  ]);
   group("introBoxes","תוכן הפתיח",".hero-copy",[
-    ["headline","כותרת","h1"],["description","פסקת פתיחה","p"],["actions","כפתורי קשר",".hero-actions"],["factBox","עובדות מתחלפות",".rotating-fact"]
+    ["bylineBox","שם ותפקיד",".eyebrow"],["headline","כותרת","h1"],["description","פסקת פתיחה",".hero-introduction"],["actions","כפתורי קשר",".hero-actions"]
   ]);
   group("cards","כרטיסי השירות",".support-grid","article");
   group("aboutBoxes","תיבות היכרות","#about",[["bio","היכרות","div"],["meetingBox","מה קורה בפגישה","aside"]]);

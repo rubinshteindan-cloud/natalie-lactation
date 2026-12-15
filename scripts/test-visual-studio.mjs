@@ -43,11 +43,16 @@ try{
   assert.equal((await state()).boxes["cards.0"].x,24);assert.equal((await state()).boxes["cards.0"].y,16);
   await tab.reload();await tab.waitForSelector(".layer");assert.equal(await inside('[data-content="hero.title.0"]').innerText(),"שלום נטלי");
   await tab.locator("#mobile").click();assert.ok(await inside("body").evaluate(el=>el.clientWidth<=390));
+  await tab.locator("#group").selectOption("guideBoxes");
+  assert.equal(await layers.locator('[data-box="calculator"],[data-box="factBox"]').count(),2);
+  assert.ok(await inside("#home-introduction").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
   await tab.locator("#group").selectOption("cards");await layers.locator('[data-box="cards.0"]').click();
   assert.equal(await inside('[data-ve-box="cards.0"]').evaluate(el=>getComputedStyle(el).translate),"0px");
   await tab.locator("#pos-x").fill("10");await tab.locator("#pos-x").press("Tab");assert.equal((await state()).boxes["cards.0"].phoneX,10);
   assert.equal((await state()).boxes["cards.0"].x,24);
   await tab.locator("#preview").click();assert.equal(await inside("[contenteditable]").count(),0);
+  await inside("#intro-toggle").click();assert.equal(await inside("#intro-toggle").getAttribute("aria-expanded"),"true");
+  assert.ok(await inside("#home-introduction").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
   await inside("#baby-age").selectOption("months1to3");assert.ok((await inside("#feeding-gain").innerText()).length>3);
   await tab.locator("#preview").click();await tab.locator("#desktop").click();
   await tab.locator("#page").selectOption("workshop");await tab.waitForSelector('.layer[data-box="register"]');

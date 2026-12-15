@@ -9,20 +9,18 @@
       content="נטלי בארטפלד, מדריכת הנקה מוסמכת מראשון לציון, מגיעה לבתים לליווי אישי ומקצועי לאמהות ותינוקות."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./styles.css" />
+    <meta name="theme-color" content="#faf5eb" />
+    <link rel="stylesheet" href="/workshop/assets/style.css?v=6" />
+    <link rel="stylesheet" href="/home.css" />
     <script type="module" src="/studio/page.mjs"></script>
   </head>
   <body>
-    <header class="site-header" aria-label="ניווט ראשי">
+    <a class="skip" href="#top">דילוג לתוכן</a>
+    <header class="site-header header">
+      <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="נטלי בארטפלד">
         <span class="brand-mark" aria-hidden="true">
-          <img src="./nb-hero.png" alt="" />
+          <img src="/workshop/assets/nb-logo.webp" alt="" width="54" height="54" />
         </span>
         <span>
           <strong>נטלי בארטפלד</strong>
@@ -30,26 +28,30 @@
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="קישורי עמוד">
+      <nav class="nav-links nav" aria-label="קישורי עמוד">
         <a href="#support">איך אפשר לעזור</a>
         <a href="#about">קצת עליי</a>
         <a href="#contact">יצירת קשר</a>
+        <a href="/workshop/">סדנת הכנה להנקה</a>
       </nav>
 
-      <a class="header-cta" href="https://wa.me/972545547257" aria-label="שליחת וואטסאפ לנטלי 054-554-7257">
+      <a class="header-cta button outline" dir="ltr" href="https://wa.me/972545547257" aria-label="שליחת וואטסאפ לנטלי 054-554-7257">
         054-554-7257
       </a>
+      </div>
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero wrap" aria-labelledby="home-title">
         <div class="hero-copy">
-          <h1>
+          <div class="eyebrow"><span aria-hidden="true">✦</span><span class="home-byline">נטלי בארטפלד · מדריכת הנקה מוסמכת</span></div>
+          <h1 id="home-title">
             <span data-content="hero.title.0">יעוץ הנקה</span>
             <span data-content="hero.title.1">אישי, מקצועי</span>
             <span data-content="hero.title.2">ורגיש</span>
           </h1>
-          <p data-content="hero.intro">
+          <div class="hero-introduction">
+          <p id="home-introduction" data-content="hero.intro">
             נעים מאוד, אני נטלי, אמא ל3 ומדריכת הנקה מוסמכת מראשון לציון. נוטים
             לחשוב שהנקה היא דבר טבעי ואינסטינקטיבי שכל אישה שיולדת יכולה ואמורה
             לעשות בעיניים עצומות. אבל האמת היא שיש לפעמים הרבה קשיים בדרך ומאחר
@@ -58,6 +60,8 @@
             בשביל זה אני כאן- להסביר, לדייק, לכוון ולצייד אותך בכלים שיתנו לך
             ביטחון וחיבור לאותו אינסטינקט אימהי שתבוע בך.
           </p>
+          <button id="intro-toggle" type="button" aria-controls="home-introduction" aria-expanded="false" hidden>קראי עוד</button>
+          </div>
 
           <div class="hero-actions" aria-label="פעולות יצירת קשר">
             <a class="button primary whatsapp-button" href="https://wa.me/972545547257">
@@ -80,16 +84,27 @@
             </a>
           </div>
 
-          <aside class="rotating-fact" aria-live="polite">
-            <span class="fact-heading">
+        </div>
+        <div class="hero-visual" aria-label="תמונה של נטלי">
+          <figure class="portrait-frame">
+            <img src="./n3.png" alt="נטלי בארטפלד, מדריכת הנקה מוסמכת" width="992" height="1586" fetchpriority="high" />
+            <figcaption>ביקורי בית · ראשון לציון והסביבה</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="guides" aria-label="עובדות ומחשבון הנקה">
+        <div class="wrap guides-inner">
+          <aside class="rotating-fact" aria-labelledby="facts-heading">
+            <h2 class="fact-heading" id="facts-heading">
               <svg class="fact-info-icon" viewBox="0 0 64 64" aria-hidden="true">
                 <path d="M10 55.5 13 45A27 27 0 1 1 22.5 54L10 55.5Z" />
                 <circle cx="33" cy="18" r="5" />
                 <path d="M27 29h8v18h6" />
               </svg>
               <span>כמה דברים מעניינים על הנקה וחלב אם</span>
-            </span>
-            <p id="breastfeeding-fact">
+            </h2>
+            <p id="breastfeeding-fact" aria-live="polite">
               הקולוסטרום הוא החלב הראשון, עשיר ברכיבים חיסוניים ומחכה לתינוק כבר אחרי הלידה.
             </p>
             <div class="fact-controls" aria-label="דפדוף בין עובדות הנקה">
@@ -105,25 +120,12 @@
               </button>
             </div>
           </aside>
-        </div>
-
-        <div class="hero-visual" aria-label="תמונה של נטלי">
-          <div class="portrait-frame">
-            <img
-              src="./n3.png"
-              alt="נטלי בארטפלד, מדריכת הנקה מוסמכת"
-              onerror="this.classList.add('is-missing'); this.alt='מקום לתמונה של נטלי בארטפלד';"
-            />
-            <div class="portrait-fallback" aria-hidden="true">
-              <span>נטלי</span>
-              <small>כאן תיכנס התמונה</small>
-            </div>
-          </div>
-        </div>
-        <aside class="feeding-calculator" aria-label="מחשבון הנקה לפי גיל">
-          <div class="feeding-calculator-head">
+        <aside class="feeding-calculator" aria-labelledby="calculator-heading">
+          <h2 class="feeding-calculator-head" id="calculator-heading">
             <span>מחשבון הנקה</span>
-          </div>
+          </h2>
+          <div class="feeding-inputs">
+          <div>
           <label for="baby-age">גיל התינוק</label>
           <select id="baby-age" autocomplete="off">
             <option value="day1">יממה ראשונה</option>
@@ -137,8 +139,12 @@
             <option value="month4">סביב גיל 4 חודשים</option>
             <option value="months6plus">סביב גיל 6 חודשים ומעלה</option>
           </select>
+          </div>
+          <div>
           <label for="baby-weight">משקל נוכחי בק״ג (אופציונלי)</label>
           <input id="baby-weight" type="number" min="1.5" max="12" step="0.1" inputmode="decimal" placeholder="לדוגמה 3.4" />
+          </div>
+          </div>
           <div class="feeding-result" aria-live="polite">
             <div>
               <span>כמות לארוחה</span>
@@ -159,6 +165,7 @@
           </div>
           <small>הערכה כללית לתינוק בריא; במקרה של כאב, ירידה במשקל או חשש - כדאי להתייעץ.</small>
         </aside>
+        </div>
       </section>
 
       <section class="section intro">
@@ -277,9 +284,9 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="site-footer wrap">
       <span>נטלי בארטפלד · מדריכת הנקה מוסמכת · ראשון לציון והסביבה</span>
-      <a href="https://wa.me/972545547257">054-554-7257</a>
+      <div><a href="/workshop/">סדנת הכנה להנקה</a><a dir="ltr" href="https://wa.me/972545547257">054-554-7257</a></div>
     </footer>
     <a class="knowledge-entry" href="./knowledge.html" aria-label="פתחי חיפוש ידע מקצועי" data-knowledge-entry>
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -288,7 +295,7 @@
         <path d="M9 7h7M9 10h5" />
       </svg>
     </a>
-    <div class="floating-social" aria-label="Quick contact links">
+    <div class="floating-social" role="group" aria-label="קישורים מהירים ליצירת קשר">
       <a
         class="floating-social-link whatsapp"
         href="https://wa.me/972545547257"
@@ -310,6 +317,23 @@
     </div>
     <script>
       window.nbPageContentReady = (async () => {
+      const introduction = document.querySelector(".hero-introduction");
+      const toggle = document.getElementById("intro-toggle");
+      if (introduction && toggle) {
+        const paragraph = document.getElementById("home-introduction");
+        introduction.classList.add("can-collapse");
+        const showToggleIfNeeded = () => {
+          toggle.hidden = !introduction.classList.contains("is-expanded") && paragraph.scrollHeight <= paragraph.clientHeight + 1;
+        };
+        new ResizeObserver(showToggleIfNeeded).observe(paragraph);
+        new MutationObserver(showToggleIfNeeded).observe(paragraph, { subtree: true, childList: true, characterData: true });
+        showToggleIfNeeded();
+        toggle.addEventListener("click", () => {
+          const open = introduction.classList.toggle("is-expanded");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "הצגת פחות" : "קראי עוד";
+        });
+      }
       const getContentValue = (source, path) => {
         return path.split(".").reduce((value, key) => {
           if (value === undefined || value === null) return undefined;
